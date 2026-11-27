@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Project } from "@/data/projects";
 import { ButtonLink } from "./button-link";
 import { FadeIn, FloatCard } from "./motion";
@@ -13,6 +14,15 @@ const processSteps = [
 ];
 
 export function ProjectDetail({ project }: { project: Project }) {
+  const evidence = project.slug === "wsop-plus" ? {
+    image: "wsop-after", height: 1240,
+    caption: "등록한 대회는 목록의 티켓 표시로 구분하고, 상세의 My Seat에서 테이블 번호와 내 좌석을 확인합니다.",
+    result: "2023 WSOP Paradise에서 전체 등록 12,926건 중 7,505건(58%)이 앱을 통해 접수됐습니다. 팀의 사전 목표는 전체 등록의 50%였습니다. 참가자 수가 아닌 등록 건수 기준입니다.",
+  } : project.slug === "pokerstake" ? {
+    image: "psk-cover", height: 1260,
+    caption: "2024 탐색 개편 화면. 자주 찾는 조건은 상단 버튼으로 선택하고, 선수 아래에서 해당 선수의 판매 조건을 비교합니다.",
+    result: "2024년 2월 개선 제안에는 운영 관계자 3명의 인터뷰가 포함됐습니다. 개편 뒤 운영팀 집계에서 기존에 조회가 적었던 셀러의 페이지뷰가 늘었습니다. 증가율은 공개되지 않았습니다.",
+  } : null;
   const caseFlow = project.slug === "wsop-plus"
     ? { title: "대회 신청이 운영 화면에 닿기까지", steps: [
       ["참가자 · 접수", "참가자는 어떤 대회에 신청하는가?"],
@@ -140,10 +150,15 @@ export function ProjectDetail({ project }: { project: Project }) {
           <SectionHeading
             eyebrow="Design Solution"
             title="핵심 화면과 사용자 흐름"
-            description="주요 화면은 문제 해결 방향이 드러나도록 구성하고, 실제 산출물이 정리되는 대로 화면 이미지와 설명을 확장합니다."
+            description={evidence ? "공동 프로젝트의 제품 화면" : "주요 화면은 문제 해결 방향이 드러나도록 구성하고, 실제 산출물이 정리되는 대로 화면 이미지와 설명을 확장합니다."}
           />
         </FadeIn>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        {evidence ? <figure className="mt-8">
+          <a href={`/shared-cases/${evidence.image}.webp`} aria-label="제품 화면 원본 보기">
+            <Image src={`/shared-cases/${evidence.image}.webp`} alt={evidence.caption} width={2240} height={evidence.height} sizes="(max-width: 1200px) 100vw, 1140px" className="h-auto w-full rounded-2xl" />
+          </a>
+          <figcaption className="mt-4 leading-7 text-neutral-700">{evidence.caption}</figcaption>
+        </figure> : <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {project.screens.map((screen, index) => (
             <FloatCard
               key={screen}
@@ -167,7 +182,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               </div>
             </FloatCard>
           ))}
-        </div>
+        </div>}
       </section>
 
       <section className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8 lg:py-20">
@@ -179,8 +194,9 @@ export function ProjectDetail({ project }: { project: Project }) {
             결과와 배운 점
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-7 text-neutral-600">
-            제품의 사용 맥락과 운영 조건을 함께 보며, 화면 설계가 실제 서비스 흐름과 연결될 때 더 오래 작동한다는 점을 확인한 프로젝트입니다. 정량 지표와 상세 산출물은 케이스 스터디 정리 단계에서 업데이트합니다.
+            {evidence?.result ?? "제품의 사용 맥락과 운영 조건을 함께 보며, 화면 설계가 실제 서비스 흐름과 연결될 때 더 오래 작동한다는 점을 확인한 프로젝트입니다. 정량 지표와 상세 산출물은 케이스 스터디 정리 단계에서 업데이트합니다."}
           </p>
+          {evidence && <a className="mt-4 inline-block text-sm text-teal-800 underline" href={`https://jeonsooman.kr/work/${project.slug}.html`}>공동 프로젝트 화면·운영 자료 출처: 전수만 포트폴리오</a>}
           <div className="mt-8 flex flex-wrap gap-3">
             {project.focus.map((item) => (
               <span
