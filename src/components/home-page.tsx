@@ -107,7 +107,7 @@ const selectedWorks = {
   ko: [
     {
       name: "WSOP+",
-      summary: "글로벌 포커 대회 앱과 관리자 시스템",
+      summary: "참가자가 앱에서 대회를 신청하고 결제하면, 운영자는 관리자 웹에서 접수 상태를 확인합니다.",
       role: "Product Design · Admin UX",
       platform: "Mobile App · Admin Web",
       status: "Live Service",
@@ -117,7 +117,7 @@ const selectedWorks = {
     },
     {
       name: "GGPoker / PokerStake",
-      summary: "글로벌 서비스 웹사이트와 운영 구조",
+      summary: "GGPoker 웹사이트와 PokerStake의 참여 경험을 설계했습니다. 상세 사례에서는 후원자가 참여 조건을 판단하는 과정을 다룹니다.",
       role: "UX/UI Design · Service UX",
       platform: "Web",
       status: "Service Experience",
@@ -139,7 +139,7 @@ const selectedWorks = {
   en: [
     {
       name: "WSOP+",
-      summary: "Global tournament app and admin system",
+      summary: "Players enter and pay for tournaments in the app. Staff use the admin site to check registration status.",
       role: "Product Design · Admin UX",
       platform: "Mobile App · Admin Web",
       status: "Live Service",
@@ -149,7 +149,7 @@ const selectedWorks = {
     },
     {
       name: "GGPoker / PokerStake",
-      summary: "Global service web UX and participation structure",
+      summary: "Web design for GGPoker and PokerStake. The case study follows how backers evaluate a stake before committing.",
       role: "UI/UX Design · Service UX",
       platform: "Web",
       status: "Service Experience",

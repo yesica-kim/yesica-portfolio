@@ -13,6 +13,18 @@ const processSteps = [
 ];
 
 export function ProjectDetail({ project }: { project: Project }) {
+  const caseFlow = project.slug === "wsop-plus"
+    ? { title: "대회 신청이 운영 화면에 닿기까지", steps: [
+      ["참가자 · 접수", "참가자는 어떤 대회에 신청하는가?"],
+      ["참가자 · 결제", "신청 후 결제 상태를 어떻게 구분하는가?"],
+      ["운영자 · 확인", "어떤 접수 건에 확인이 필요한가?"],
+    ] }
+    : project.slug === "pokerstake"
+    ? { title: "후원자가 참여를 결정하기까지", steps: [
+      ["선수와 대회", "누구의 어떤 대회에 참여하는가?"],
+      ["참여 조건", "선수가 판매하는 지분은 무엇을 의미하는가?"],
+      ["수익 분배", "대회 결과에 따라 상금은 어떻게 나뉘는가?"],
+    ] } : null;
   return (
     <main>
       <section className="mx-auto grid w-full max-w-[1200px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
@@ -47,7 +59,20 @@ export function ProjectDetail({ project }: { project: Project }) {
             ))}
           </div>
         </FadeIn>
-        <FloatCard
+        {caseFlow ? (
+          <aside className="rounded-2xl border border-teal-200 bg-teal-50 p-6 sm:p-9">
+            <p className="text-sm font-semibold text-teal-800">설계의 초점</p>
+            <h2 className="mt-3 text-3xl font-semibold text-neutral-950">{caseFlow.title}</h2>
+            <ol className="mt-6 divide-y divide-teal-200">
+              {caseFlow.steps.map(([label, question], index) => (
+                <li key={label} className="py-4">
+                  <p className="text-sm font-semibold text-teal-800">0{index + 1} / {label}</p>
+                  <p className="mt-1 text-lg text-neutral-900">{question}</p>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        ) : <FloatCard
           className={`min-h-[420px] rounded-[2rem] bg-gradient-to-br ${project.accent} p-5 shadow-[0_26px_90px_rgba(20,184,166,0.22)]`}
         >
           <div className="flex h-full flex-col justify-end rounded-[1.5rem] border border-white/25 bg-white/25 p-5 backdrop-blur-md">
@@ -62,7 +87,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               </div>
             </div>
           </div>
-        </FloatCard>
+        </FloatCard>}
       </section>
 
       <section className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8">
@@ -84,7 +109,7 @@ export function ProjectDetail({ project }: { project: Project }) {
       </section>
 
       <section className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8">
-        <FadeIn>
+        {!caseFlow && <><FadeIn>
           <SectionHeading
             eyebrow="Process"
             title="문제를 이해하고 제품 구조로 옮기는 과정"
@@ -107,7 +132,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               </p>
             </FadeIn>
           ))}
-        </div>
+        </div></>}
       </section>
 
       <section className="mx-auto w-full max-w-[1200px] px-5 py-12 sm:px-8">
