@@ -7,7 +7,7 @@ import { SiteHeader } from "./site-header";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isStandalonePage = pathname.startsWith("/schedule-block");
+  const isStandalonePage = pathname.startsWith("/schedule-block") || pathname === "/hoya";
 
   if (isStandalonePage) {
     return children;

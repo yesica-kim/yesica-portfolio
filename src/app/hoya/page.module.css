@@ -1,0 +1,26 @@
+.page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 5vw, 64px);
+  background: #f2faf8;
+  color: #163d36;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  word-break: keep-all;
+  color-scheme: light;
+}
+.card { width: min(100%, 460px); border: 1px solid #cde9e3; border-radius: 32px; overflow: hidden; background: #fff; box-shadow: 0 16px 65px #20594c0d; }
+.hero { padding: 36px 24px 28px; background: linear-gradient(145deg,#e7faf4,#c8efe8); text-align: center; }
+.icon { margin: 0 auto 10px; border-radius: 24%; }
+.hero h1 { margin: 0; font-size: 44px; font-weight: 780; line-height: 1.18; letter-spacing: -.055em; }
+.hero p { margin: 6px 0 0; font-size: 15px; }
+.download { padding: 26px clamp(18px,5vw,36px) 8px; }
+.download h2 { font-size: 21px; font-weight: 720; margin: 0; }
+.download p { color: #47645d; line-height: 1.6; font-size: 14px; margin: 6px 0 18px; }
+.primary,.secondary { display: flex; align-items:center; justify-content:space-between; padding:14px 18px; border-radius:14px; font-size:15px; font-weight:680; text-decoration:none; }
+.primary { background:#09695d; color:white; }
+.secondary { color:#125d52; background:#eaf7f2; margin:8px 0 20px; }
+.page a:focus-visible,.page summary:focus-visible { outline:3px solid #21857a; outline-offset:2px; }
+.page details { border-top:1px solid #deebe6; }
+.page summary { cursor:pointer; padding:13px 0; font-size:14px; font-weight:600; }
+.card footer { text-align:center; font-size:12px; padding:10px 0 20px; color:#54716a; }
