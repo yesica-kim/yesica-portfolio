@@ -34,3 +34,6 @@
   .hero .photo { height:54% !important; object-position:76% top; }
   .hero::before { background:linear-gradient(180deg,transparent 8%,#10201a88 30%,#10201a 54%); }
 }
+.bar nav a.language { display:inline-flex; }
+.workMenu { position:relative; font-size:13px; }.workMenu summary { cursor:pointer; padding:8px; }.workMenu>div { position:absolute; right:0; top:100%; min-width:165px; display:grid; padding:6px; border:1px solid var(--line); border-radius:12px; background:white; box-shadow:0 8px 25px #14211d19; }.bar nav .workMenu a { display:block; color:var(--ink); }.bar a:focus-visible,.workMenu summary:focus-visible { outline:2px solid #288267; }
+@media(max-width:420px){.bar { padding-left:10px; }.brand { gap:4px; font-size:15px; }.bar nav { gap:0; }.bar nav .primary { margin-left:0; padding:9px 10px; }.bar nav a.language { padding:8px; }.bar nav .workMenu>div { right:auto; left:-46px; }}

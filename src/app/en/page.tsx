@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HomePage } from "@/components/home-page";
+import { EditorialHome } from "@/components/portfolio/editorial-home";
 
 export const metadata: Metadata = {
   title: "Yesica Portfolio | Product Designer",
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function EnglishHomePage() {
-  return <HomePage locale="en" />;
+  return <EditorialHome en />;
 }

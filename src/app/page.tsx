@@ -1,5 +1,5 @@
-import { HomePage } from "@/components/home-page";
+import { EditorialHome } from "@/components/portfolio/editorial-home";
 
 export default function Home() {
-  return <HomePage locale="ko" />;
+  return <EditorialHome />;
 }
