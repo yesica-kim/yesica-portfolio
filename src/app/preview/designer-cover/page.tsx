@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import s from "./study.module.css";
+
+export const metadata: Metadata = {
+  title: "김윤예하 · Product Designer | Cover Study",
+  robots: { index: false, follow: false },
+};
+
+const cases = [
+  { slug: "schedule-block", kind: "Independent · iOS", name: "Schedule Block", owner: "개인 제품", title: "계획을 다시 이어갈 수 있는 스케줄러", text: "일정과 할 일을 한곳에 모으고, 미완료 항목은 다음 일정으로 이월하도록 설계했습니다. 기획·디자인부터 AI 협업 개발, iOS 출시와 운영까지 직접 이어가는 제품입니다.", tags: ["iOS", "Routine UX", "AI Collaboration"] },
+  { slug: "wsop-plus", kind: "Tournament · Operations", name: "WSOP+", owner: "NSUSLAB · 공동 프로젝트", title: "참가자 앱에서 현장 운영까지 연결한 대회 UX", text: "참가자가 대회를 신청하고 결제한 뒤 자신의 좌석을 찾는 과정과, 운영자가 접수 상태를 확인하는 관리자 웹의 흐름을 설계했습니다.", tags: ["Mobile App", "Admin UX", "Service Operations"] },
+];
+const disciplines = ["Product Design", "Admin UX", "Service Operations", "AI Collaboration"];
+
+export default function CoverStudy() {
+  return <div className={s.page} id="top">
+    <header className={s.bar}>
+      <a className={s.brand} href="#top"><b aria-hidden>Y</b>Yesica Kim</a>
+      <nav aria-label="포트폴리오"><a href="#top">Main</a><a href="#projects">Projects</a><a href="#about">About</a><Link className={s.primary} href="/contact">Contact</Link></nav>
+    </header>
+    <main>
+      <section className={s.hero} aria-label="소개">
+        <Image className={s.photo} fill priority src="/cover-study/event-floor.webp" sizes="100vw" alt="" />
+        <div className={s.lead}>
+          <span className={s.badge}>Product Designer · 김윤예하</span>
+          <h1 lang="en">From the player’s screen<br /> to the operator’s desk<br /> to <i>everyday routines.</i></h1>
+          <p>참가자의 화면에서 운영자의 책상까지,<br /> 실제 서비스가 움직이는 흐름을 설계합니다.</p>
+          <div className={s.actions}><a href="#projects">대표 프로젝트 <b>↓</b></a><a href="#about">디자이너 소개</a></div>
+        </div>
+        <aside className={s.focus}>
+          <small>CURRENT FOCUS <span>● NOW</span></small>
+          <h2>Schedule Block</h2><p>계획이 어긋난 날에도 다시 시작할 수 있는 일정 관리 앱을 만들고 운영합니다.</p>
+          <Link href="/projects/schedule-block">제품 이야기 <b>↗</b></Link>
+        </aside>
+      </section>
+      <div className={s.wrap}>
+        <div className={s.strip}><p>제품을 만들고 운영하며<br />집중해 온 영역</p><div>{disciplines.map(x=><strong key={x}>{x}</strong>)}</div></div>
+        <section className={s.about} id="about">
+          <small>(01)　PROFILE</small><div><p className={s.statement}><b>사용자 화면과 관리자 시스템을 함께 설계합니다.</b> 글로벌 대회의 접수와 현장 운영을 연결한 경험을 바탕으로, 지금은 개인의 루틴을 돕는 앱을 직접 출시하고 다듬고 있습니다.</p>
+            <dl className={s.stats}>{[["13+","UI/UX 디자인 실무 경력","웹 · 모바일 · 관리자 시스템"],["Web + App","글로벌 대회 운영 UX","참가자 앱 · 운영자 웹"],["iOS","독립 제품 Schedule Block","기획 · 출시 · 운영"]].map(([n,t,d])=><div key={n}><dt>{n}</dt><dd>{t}<br />{d}</dd></div>)}</dl>
+          </div>
+        </section>
+        <section className={s.work} id="projects">
+          <div className={s.heading}><div><small>(02)　PROJECTS</small><h2>Product <i>stories.</i></h2></div><Link href="/projects">전체 프로젝트 <b>↗</b></Link></div>
+          <div className={s.cards}>{cases.map((c,i)=><Link key={c.slug} className={s.card} href={`/projects/${c.slug}`}>
+            <div className={s.thumb}>{i === 0 ? <div className={s.phones}>
+              <Image src="/cover-study/routine.webp" width={480} height={1039} alt="Schedule Block 일정과 루틴 홈" /><Image src="/cover-study/report.webp" width={480} height={1039} alt="루틴 리포트 캘린더" />
+            </div> : <Image fill sizes="(max-width:760px) 92vw, 550px" src="/shared-cases/wsop-event.jpg" alt="WSOP+ 참가자 앱과 대회 운영 화면" />}
+            <span>{c.kind}</span></div>
+            <div className={s.meta}><small>{c.name}<span>{c.owner}</span></small><h3>{c.title}<b aria-hidden>↗</b></h3><p>{c.text}</p><div className={s.tags}>{c.tags.map(t=><span key={t}>{t}</span>)}</div></div>
+          </Link>)}</div>
+        </section>
+        <footer className={s.credit}>커버 사진: WSOP 공식 홈페이지 · 공동 프로젝트 자료: <a href="https://jeonsooman.kr/project-01.html">전수만 WSOP+ 사례</a></footer>
+      </div>
+    </main>
+  </div>;
+}

@@ -10,7 +10,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const isStandalonePage =
     pathname.startsWith("/archive") || pathname.startsWith("/schedule-block");
 
-  if (isStandalonePage) {
+  if (isStandalonePage || pathname === "/preview/designer-cover") {
     return children;
   }
 
