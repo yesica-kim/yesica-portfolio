@@ -1,290 +1,172 @@
-"use client";
-
 import Link from "next/link";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import type { MouseEvent } from "react";
+import Image from "next/image";
 
-const cards = [
-  {
-    title: "Schedule Block",
-    badge: "Live Product",
-    description:
-      "A recovery-first scheduling app that frees you from the stress of rescheduling.",
-    cta: "View Case Study",
-    href: "/projects/schedule-block",
-    className: "lg:mt-4",
-    visual: "schedule",
-  },
-  {
-    title: "mobimobi",
-    badge: "Live Product",
-    description:
-      "Routine tracker for Mabinogi Mobile players. Organize, track, and never miss your daily tasks.",
-    cta: "View Case Study",
-    href: "/projects",
-    className: "lg:mt-16",
-    visual: "mobi",
-  },
-  {
-    title: "AI Workflow",
-    badge: "Personal System",
-    description:
-      "Automations that connect Gmail, Telegram, Notion and n8n for daily clarity.",
-    cta: "View Details",
-    href: "/projects",
-    className: "lg:-mt-4",
-    visual: "workflow",
-  },
-  {
-    title: "Product Systems",
-    badge: "Case Study",
-    description:
-      "End-to-end product design from user research to service operation.",
-    cta: "View Case Study",
-    href: "/projects",
-    className: "lg:mt-6",
-    visual: "systems",
-  },
-];
+type Locale = "ko" | "en";
 
-const trustItems = [
-  ["13+ Years", "of Experience"],
-  ["UI/UX Design", "Web, Mobile, Admin"],
-  ["Product Design", "End-to-end Experience"],
-  ["Service Operation", "Real World Impact"],
-  ["AI Collaboration", "Maker with AI"],
-];
+const heroContent = {
+  ko: {
+    eyebrow: "Product Designer",
+    titleTop: "사용자 경험부터",
+    titleBottom: "운영 흐름까지 설계합니다",
+    description: (
+      <>
+        실제 서비스 경험을 바탕으로
+        <br />
+        제품과 운영의 흐름을 설계합니다.
+      </>
+    ),
+    cta: "View Projects",
+    systems: ["App", "Web", "Admin", "AI Workflow"],
+  },
+  en: {
+    eyebrow: "Product Designer",
+    titleTop: "From user experience",
+    titleBottom: "to operation flows",
+    description: (
+      <>
+        I design product and operational flows
+        <br />
+        based on real service experience.
+      </>
+    ),
+    cta: "View Projects",
+    systems: ["App", "Web", "Admin", "AI Workflow"],
+  },
+};
 
-export function HomeHero() {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const smoothX = useSpring(mouseX, { stiffness: 80, damping: 24 });
-  const smoothY = useSpring(mouseY, { stiffness: 80, damping: 24 });
-  const cardX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
-  const cardY = useTransform(smoothY, [-0.5, 0.5], [-8, 8]);
-
-  function handleMouseMove(event: MouseEvent<HTMLElement>) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    mouseX.set((event.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((event.clientY - rect.top) / rect.height - 0.5);
-  }
+export function HomeHero({ locale = "ko" }: { locale?: Locale }) {
+  const content = heroContent[locale];
 
   return (
-    <section
-      onMouseMove={handleMouseMove}
-      className="relative isolate overflow-hidden border-b border-white/[0.07] px-5 pb-12 pt-10 sm:px-8 lg:min-h-[calc(100vh-5rem)] lg:pb-8 lg:pt-12"
-    >
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_72%_28%,rgba(90,141,255,0.22),transparent_32rem),radial-gradient(circle_at_86%_46%,rgba(77,225,193,0.12),transparent_24rem)]" />
-      <div className="absolute left-[43%] top-[55%] -z-10 hidden h-[34rem] w-[52rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.08] lg:block" />
-      <div className="absolute right-[5%] top-[33%] -z-10 hidden h-[24rem] w-[24rem] rounded-full border border-[#5ef2c2]/20 lg:block" />
-
-      <div className="mx-auto grid w-full max-w-[1200px] gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: "easeOut" }}
-          className="relative z-10 max-w-3xl lg:pt-24"
-        >
-          <div className="mb-6 flex flex-wrap items-center gap-3">
-            <span className="text-base text-[#c5ced8] sm:text-lg">
-              Product Designer / UI/UX Designer
-            </span>
-          </div>
-          <h1 className="text-[clamp(3.15rem,5.75vw,5.45rem)] font-semibold leading-[0.95] tracking-[-0.055em] text-[#f4f7fa]">
-            Designing calm
-            <br />
-            systems for
-            <br />
-            <span className="bg-[linear-gradient(100deg,#5a8dff_0%,#4de1c1_72%,#5ef2c2_100%)] bg-clip-text text-transparent">
-              real life products.
-            </span>
-          </h1>
-          <p className="mt-7 text-xl leading-8 text-[#9ba8b5]">
-            Product Designer · Independent Maker · AI Collaboration
+    <section className="relative grid min-h-[calc(100vh-72px)] overflow-hidden bg-white px-5 py-16 sm:px-8 lg:py-24">
+      <div className="pointer-events-none absolute right-0 top-20 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(79,124,255,0.16),rgba(66,214,181,0.08)_42%,transparent_70%)] blur-2xl" />
+      <div className="mx-auto grid w-full max-w-[1200px] gap-10 self-center lg:grid-cols-[0.56fr_0.44fr] lg:items-center">
+        <div className="max-w-[720px]">
+          <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#4F7CFF]">
+            {content.eyebrow}
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-6">
-            <Link
-              href="/projects"
-              className="group inline-flex h-14 items-center gap-3 rounded-full bg-[linear-gradient(120deg,#183c98,#5a8dff,#4de1c1)] px-7 text-base font-semibold text-white shadow-[0_18px_50px_rgba(90,141,255,0.28)] transition hover:-translate-y-0.5"
-            >
-              View Projects
-              <span className="transition group-hover:translate-x-1">→</span>
-            </Link>
-            <Link
-              href="/about"
-              className="group inline-flex h-14 items-center gap-3 text-base font-semibold text-[#aeb9c5] transition hover:text-white"
-            >
-              About Yesica
-              <span className="transition group-hover:translate-x-1">→</span>
-            </Link>
-          </div>
-        </motion.div>
+          <h1 className="mt-6 text-[clamp(3.35rem,5vw,4.35rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-[#111827]">
+            {content.titleTop}
+            <br />
+            <span className="lg:whitespace-nowrap">{content.titleBottom}</span>
+          </h1>
+          <p className="mt-7 max-w-[520px] text-lg font-normal leading-[1.65] text-[#4B5563] sm:text-xl">
+            {content.description}
+          </p>
+          <Link
+            href={locale === "en" ? "/en#projects" : "/#projects"}
+            className="group mt-10 inline-flex items-center gap-2 rounded-full bg-[#111827] px-5 py-3 text-base font-semibold text-white shadow-[0_16px_36px_rgba(17,24,39,0.16)] transition hover:-translate-y-0.5 hover:bg-[#4F7CFF]"
+          >
+            {content.cta} <span className="transition group-hover:translate-x-1" aria-hidden="true">→</span>
+          </Link>
+        </div>
 
-        <motion.div
-          style={{ x: cardX, y: cardY }}
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.12 }}
-          className="relative z-10 grid gap-4 lg:-mb-24 lg:origin-top-right lg:scale-[0.88] lg:grid-cols-[1.06fr_0.86fr] lg:items-start lg:pt-1"
-        >
-          {cards.map((card, index) => (
-            <ProductFloatCard key={card.title} index={index} {...card} />
-          ))}
-        </motion.div>
+        <ProductSystemsCollage systems={content.systems} />
       </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut", delay: 0.22 }}
-        className="mx-auto mt-10 w-full max-w-[1200px] rounded-[1.5rem] border border-white/[0.08] bg-[rgba(16,24,32,0.72)] p-5 shadow-[0_24px_90px_rgba(0,0,0,0.32)] backdrop-blur-md lg:mt-8"
-      >
-        <div className="grid gap-4 md:grid-cols-5">
-          {trustItems.map(([title, body]) => (
-            <div
-              key={title}
-              className="border-white/[0.08] md:border-r md:pr-5 md:last:border-r-0"
-            >
-              <p className="font-semibold text-[#f4f7fa]">{title}</p>
-              <p className="mt-1 text-sm text-[#9ba8b5]">{body}</p>
-            </div>
-          ))}
-        </div>
-        <div
-          id="tools"
-          className="mt-5 flex flex-wrap gap-3 border-t border-white/[0.07] pt-5 text-xs font-semibold text-[#6f7b88] sm:justify-end"
-        >
-          {["Figma", "Notion", "n8n", "Ps", "Automation"].map((tool) => (
-            <span key={tool} className="rounded-full bg-white/[0.05] px-3 py-1.5">
-              {tool}
-            </span>
-          ))}
-        </div>
-      </motion.div>
     </section>
   );
 }
 
-function ProductFloatCard({
-  title,
-  badge,
-  description,
-  cta,
-  href,
-  className,
-  visual,
-  index,
-}: {
-  title: string;
-  badge: string;
-  description: string;
-  cta: string;
-  href: string;
-  className: string;
-  visual: string;
-  index: number;
-}) {
+function ProductSystemsCollage({ systems }: { systems: string[] }) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 22 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -8, rotate: 0 }}
-      transition={{ duration: 0.52, ease: "easeOut", delay: 0.12 + index * 0.07 }}
-      className={`${className} group overflow-hidden rounded-[1.45rem] border border-white/[0.1] bg-[rgba(16,24,32,0.72)] p-4 shadow-[0_24px_70px_rgba(0,0,0,0.34)] backdrop-blur-md transition hover:border-[#5ef2c2]/30 hover:shadow-[0_28px_90px_rgba(77,225,193,0.12)]`}
-    >
-      <div className="flex items-start justify-between gap-4">
-        <CardIcon type={visual} />
-        <span className="rounded-full bg-[#5a8dff]/18 px-3 py-1 text-xs font-medium text-[#b9d2ff]">
-          {badge}
-        </span>
-      </div>
-      <div className="mt-4">
-        <div>
-          <h2 className="text-xl font-semibold tracking-[-0.03em] text-white">
-            {title}
-          </h2>
-          <p className="mt-3 text-sm leading-5 text-[#b0bbc7]">{description}</p>
-          <Link
-            href={href}
-            className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#5ef2c2] transition group-hover:gap-3"
-          >
-            {cta} <span>→</span>
-          </Link>
-        </div>
-        <Preview type={visual} />
-      </div>
-    </motion.article>
-  );
-}
-
-function CardIcon({ type }: { type: string }) {
-  const label = type === "mobi" ? "m" : type === "workflow" ? "✦" : type === "systems" ? "◆" : "▦";
-
-  return (
-    <div className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-[linear-gradient(135deg,rgba(90,141,255,0.42),rgba(77,225,193,0.2))] text-lg font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]">
-      {label}
-    </div>
-  );
-}
-
-function Preview({ type }: { type: string }) {
-  if (type === "schedule") {
-    return (
-      <div className="mt-4 rounded-2xl border border-white/[0.08] bg-black/20 p-2.5">
-        {["운동", "집중 업무", "점심 식사"].map((item, index) => (
-          <div
-            key={item}
-            className="mb-2 flex items-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.06] px-2.5 py-1.5 last:mb-0"
-          >
-            <span className="w-10 text-[10px] text-[#6f7b88]">
-              {9 + index}:00
-            </span>
-            <span className="h-2 w-2 rounded-full bg-[#5ef2c2]" />
-            <span className="text-xs text-[#dce5ee]">{item}</span>
-          </div>
+    <div className="relative min-h-[520px]">
+      <div className="absolute inset-0 rounded-[32px] bg-[linear-gradient(135deg,rgba(79,124,255,0.18),rgba(66,214,181,0.16))] blur-2xl" />
+      <div className="flex flex-wrap gap-2">
+        {systems.map((item) => (
+          <span key={item} className="relative z-10 rounded-full border border-[rgba(79,124,255,0.16)] bg-white/90 px-3 py-1 text-xs font-semibold text-[#111827] shadow-sm backdrop-blur">
+            {item}
+          </span>
         ))}
       </div>
-    );
-  }
 
-  if (type === "workflow") {
-    return (
-      <div className="mt-4 grid min-h-20 place-items-center rounded-2xl border border-white/[0.08] bg-[radial-gradient(circle_at_center,rgba(90,141,255,0.16),transparent_70%)]">
-        <div className="grid grid-cols-3 gap-3 text-xs font-semibold text-[#dce5ee]">
-          {["Gmail", "Notion", "n8n", "Telegram", "AI", "Daily"].map((node) => (
-            <span
-              key={node}
-              className="rounded-lg border border-white/[0.1] bg-white/[0.06] px-2.5 py-2 text-center"
-            >
-              {node}
-            </span>
-          ))}
+      <div className="relative mt-8 min-h-[460px] overflow-hidden rounded-[28px] border border-[rgba(79,124,255,0.12)] bg-[linear-gradient(135deg,#F8FAFF,#EEF6F8)] p-5 shadow-[0_40px_100px_rgba(79,124,255,0.18)] sm:p-7">
+        <div className="absolute right-6 top-6 w-[68%] rounded-[24px] border border-[#E2E8F0] bg-white p-5 shadow-[0_24px_60px_rgba(15,23,42,0.08)]">
+          <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#666666]">
+              Web Service
+            </p>
+            <p className="text-xs font-semibold text-[#111111]">Global UX</p>
+          </div>
+          <div className="mt-5 grid grid-cols-[1fr_0.62fr] gap-4">
+            <div className="rounded-2xl bg-[#111827] p-5 text-white">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#AEB6C2]">
+                Product Flow
+              </p>
+              <p className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.05em]">
+                Player to operator
+              </p>
+              <div className="mt-8 h-2 bg-[#2A2F36]">
+                <div className="h-full w-4/5 bg-[#5A8DFF]" />
+              </div>
+            </div>
+            <div className="grid gap-3">
+              <div className="rounded-2xl bg-[#EEF4FF] p-4 text-sm font-semibold text-[#111827]">
+                Trust UX
+              </div>
+              <div className="rounded-2xl bg-[#E9FBF6] p-4 text-sm font-semibold text-[#111827]">
+                Promotion Ops
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="absolute bottom-7 left-6 w-[48%] min-w-[250px] rounded-[2.1rem] border border-[#111827] bg-[#111827] p-2 shadow-[0_30px_80px_rgba(15,23,42,0.2)]">
+          <div className="overflow-hidden rounded-[1.6rem] bg-white">
+            <div className="flex items-center justify-between border-b border-[#D9DDE3] px-4 py-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#666666]">
+                App
+              </p>
+              <Image src="/schedule-block/app-icon.png" alt="" width={38} height={38} className="rounded-xl" />
+            </div>
+            <div className="grid gap-3 bg-[#FAFBFC] p-4">
+              {[
+                ["09:00", "Focus block", "Protected"],
+                ["14:00", "Calendar sync", "Updated"],
+                ["16:30", "Reschedule", "AI"],
+              ].map(([time, title, status]) => (
+                <div key={title} className="bg-white px-3 py-3 shadow-[0_8px_18px_rgba(17,17,17,0.05)]">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-semibold text-[#666666]">{time}</span>
+                    <span className="text-[10px] font-semibold text-[#5A8DFF]">{status}</span>
+                  </div>
+                  <p className="mt-2 text-sm font-semibold text-[#111827]">{title}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="absolute bottom-10 right-7 w-56 rounded-[22px] border border-[#E2E8F0] bg-white p-4 shadow-[0_24px_60px_rgba(15,23,42,0.1)]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#666666]">
+            Admin System
+          </p>
+          <p className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-[#111827]">
+            Ops Review
+          </p>
+          <div className="mt-5 grid gap-2">
+            {["Payment exception", "Seat assignment", "Operator memo"].map((item) => (
+              <div key={item} className="grid grid-cols-[1fr_auto] bg-[#F5F7FA] px-3 py-2 text-xs">
+                <span className="font-semibold text-[#111827]">{item}</span>
+                <span className="text-[#666666]">Open</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="absolute left-[42%] top-[43%] hidden w-52 rounded-[22px] border border-[#E2E8F0] bg-white p-4 shadow-[0_24px_55px_rgba(15,23,42,0.12)] sm:block">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#666666]">
+            AI Workflow
+          </p>
+          <div className="mt-4 grid gap-2">
+            {["Detect delay", "Suggest block", "Sync calendar"].map((item, index) => (
+              <div key={item} className="flex items-center gap-3 text-sm font-semibold text-[#111827]">
+                <span className={index === 1 ? "h-2 w-2 rounded-full bg-[#42D6B5]" : "h-2 w-2 rounded-full bg-[#4F7CFF]"} />
+                {item}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-    );
-  }
-
-  if (type === "mobi") {
-    return (
-      <div className="mt-4 grid min-h-20 place-items-center rounded-2xl border border-white/[0.08] bg-[linear-gradient(135deg,rgba(91,61,255,0.32),rgba(77,225,193,0.1))]">
-        <div className="grid h-14 w-14 place-items-center rounded-2xl bg-[linear-gradient(135deg,#684dff,#4de1c1)] text-3xl font-bold text-white shadow-[0_18px_40px_rgba(90,141,255,0.28)]">
-          m
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="mt-4 grid min-h-20 gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.04] p-3">
-      <PreviewLine />
-      <PreviewLine width="w-3/4" />
-      <PreviewLine width="w-1/2" />
     </div>
-  );
-}
-
-function PreviewLine({ width = "w-full" }: { width?: string }) {
-  return (
-    <div className={`h-6 ${width} rounded-lg bg-[linear-gradient(90deg,rgba(90,141,255,0.24),rgba(77,225,193,0.14))]`} />
   );
 }

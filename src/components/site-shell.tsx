@@ -7,9 +7,12 @@ import { SiteHeader } from "./site-header";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isStandalonePage = pathname.startsWith("/schedule-block") || pathname === "/hoya";
+  const isStandalonePage =
+    pathname.startsWith("/archive") || pathname.startsWith("/schedule-block") || pathname === "/hoya";
 
-  if (isStandalonePage) {
+  const editorialPage = ["/", "/en", "/projects", "/preview/designer-cover"].includes(pathname)
+    || /^\/projects\/[^/]+$/.test(pathname);
+  if (isStandalonePage || editorialPage) {
     return children;
   }
 
