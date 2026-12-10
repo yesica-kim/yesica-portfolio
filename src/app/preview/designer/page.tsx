@@ -1,61 +1,76 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import s from "./preview.module.css";
 
 export const metadata: Metadata = {
-  title: "김윤예하 | 제품 설계 사례",
+  title: "김윤예하 · Product Designer | Selected Work",
   robots: { index: false, follow: false },
 };
 
-const cases = [
-  {
-    name: "WSOP+", title: "접수가 끝나면, 참가자는 어디로 가야 할까?",
-    image: "wsop-after", height: 1240, slug: "wsop-plus",
-    caption: "참가자는 티켓 표시로 등록한 대회를 찾고, My Seat에서 테이블과 좌석을 확인합니다.",
-    role: "참가자 앱과 관리자 웹 UI/UX. 참가자의 접수·결제 흐름과 운영자가 확인할 상태를 함께 다뤘습니다.",
-    result: "2023 Paradise 대회의 앱 등록은 12,926건 중 7,505건(58%). 팀의 목표였던 50%를 넘었습니다. 참가자 수가 아닌 등록 건수 기준입니다.",
-  },
-  {
-    name: "PokerStake", title: "선수를 고른 다음, 무엇을 비교할까?",
-    image: "psk-cover", height: 1260, slug: "pokerstake",
-    caption: "선수를 선택하면 해당 선수의 판매 카드가 이어집니다. 후원자는 대회와 판매 조건을 같은 맥락에서 비교합니다.",
-    role: "웹 서비스 UI/UX. 선수와 후원자의 관계, 지분 참여와 수익 분배 조건을 이해하는 흐름을 다뤘습니다.",
-    result: "2024년 탐색 개선 뒤, 이전에 조회가 적었던 셀러의 페이지뷰도 늘었다는 운영팀 집계가 있었습니다. 증가율은 공개되지 않았습니다.",
-  },
+const work = [
+  { slug: "schedule-block", name: "Schedule Block", type: "Independent · iOS", line: "끝내지 못한 일정이 내일로 이어지는 앱", role: "제품 기획 · 디자인 · AI 협업 개발 · 운영" },
+  { slug: "wsop-plus", name: "WSOP+", type: "NSUSLAB · Live event", line: "참가자의 등록에서 현장의 좌석 확인까지", role: "참가자 앱 · 결제 UX · 관리자 웹", image: "/shared-cases/wsop-after.webp" },
+  { slug: "pokerstake", name: "PokerStake", type: "NSUSLAB · Marketplace", line: "선수 선택과 후원 조건 비교를 한 흐름으로", role: "웹 UI/UX · 선수와 후원자의 참여 흐름", image: "/shared-cases/psk-cover.webp" },
+  { slug: "walla", name: "Walla", type: "Product study · Web", line: "설문을 만드는 사람이 다음 단계를 알 수 있도록", role: "UX 리서치 · 설문 빌더 정보 구조 · UX 라이팅" },
+];
+
+const principles = [
+  ["01", "상태부터 설계합니다", "WSOP+에서는 접수와 결제를 한 가지 상태로 보지 않습니다. 참가자가 다음에 할 일과 운영자가 확인할 일을 나란히 놓고 화면을 봅니다."],
+  ["02", "선택에 필요한 정보를 붙입니다", "PokerStake에서 선수 이름만으로는 후원을 결정할 수 없습니다. 선수를 고른 자리에서 대회와 판매 조건을 함께 비교할 수 있어야 합니다."],
+  ["03", "다시 시작할 길을 남깁니다", "Schedule Block은 미완료 항목을 다음 일정으로 이월합니다. 계획이 바뀌어도 같은 할 일을 다시 입력하지 않아도 됩니다."],
 ];
 
 export default function DesignerPreview() {
-  return <main className="bg-white text-[#152322]">
-    <header className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-      <p className="font-semibold text-teal-800">김윤예하 / Product Designer</p>
-      <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-tight break-keep sm:text-6xl">사용자의 다음 행동과<br />운영자의 다음 판단을 설계합니다.</h1>
-      <p className="mt-6 max-w-xl leading-7 text-neutral-700">글로벌 대회의 참가자 앱과 운영 도구를 설계했습니다. 개인 작업에서는 일정 관리 앱을 직접 기획하고 출시한 뒤 운영까지 이어가고 있습니다.</p>
-    </header>
-    <section className="bg-[#edf4f1]">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-        <p className="text-sm font-semibold text-teal-800">01 / 팀에서 만든 제품</p>
-        <h2 className="mt-2 text-3xl font-bold">공동 프로젝트 · NSUSLAB</h2>
-        <div className="mt-9 grid gap-12 md:grid-cols-2">
-          {cases.map(c => <article key={c.slug} className="min-w-0">
-            <Link href={`/projects/${c.slug}`} aria-label={c.name + " 사례 보기"}>
-              <Image src={`/shared-cases/${c.image}.webp`} width={2240} height={c.height} sizes="(min-width: 768px) 50vw, 100vw" alt={c.caption} className="aspect-video w-full rounded-lg object-contain bg-white" />
-            </Link>
-            <p className="mt-5 font-semibold text-teal-800">{c.name}</p>
-            <h3 className="mt-1 text-2xl font-bold break-keep">{c.title}</h3>
-            <p className="mt-3 leading-7">{c.caption}</p>
-            <dl className="mt-5 border-t border-teal-900/20">{[["담당 범위", c.role], ["팀 운영 기록", c.result]].map(([k,v]) => <div key={k} className="border-b border-teal-900/20 py-4"><dt className="text-sm font-bold">{k}</dt><dd className="mt-1 leading-7 text-neutral-700">{v}</dd></div>)}</dl>
-            <Link className="mt-5 inline-block font-semibold underline underline-offset-4" href={`/projects/${c.slug}`}>{c.name} 사례 보기 →</Link>
-          </article>)}
-        </div>
+  return <main className={s.page}>
+    <header className={s.cover}>
+      <Image fill priority sizes="100vw" src="/shared-cases/wsop-event.jpg" alt="" className={s.coverPhoto} />
+      <div className={s.intro}>
+        <span className={s.badge}>김윤예하 · Product Designer</span>
+        <h1>사용자의 화면에서<br />운영자의 책상까지.</h1>
+        <p>글로벌 대회의 참가자 앱과 운영 도구를 설계하고,<br />일상의 계획을 돕는 제품을 직접 만들고 운영합니다.</p>
+        <a className={s.button} href="#preview-work">프로젝트 보기 ↓</a>
       </div>
+      <Link href="/projects/schedule-block" className={s.focus}>
+        <small>CURRENT FOCUS · 독립 제품</small><strong>Schedule Block ↗</strong>
+        <span>어긋난 계획을 다시 이어가는 iOS 스케줄러</span>
+      </Link>
+    </header>
+
+    <section className={s.section} id="preview-work">
+      <p className={s.label}>01 / SELECTED WORK</p><h2>제품으로 풀어낸 문제들</h2>
+      <div className={s.grid}>{work.map((p, i) => <Link className={s.card} key={p.slug} href={`/projects/${p.slug}`}>
+        <div className={s.thumb}>
+          {p.image ? <Image fill sizes="(min-width: 760px) 540px, 94vw" src={p.image} alt="" /> :
+            p.slug === "schedule-block" ? <div className={s.appArt}><Image width={76} height={76} src="/schedule-block/app-icon.png" alt="" /><b>Schedule Block</b><span>오늘의 일정 → 다음 일정</span></div> :
+            <div className={s.wallaArt}><span>SURVEY BUILDER</span><b>Q<span>.</span></b><em>질문에서 설문으로</em></div>}
+        </div>
+        <div className={s.cardBody}><small>0{i + 1} / {p.type}</small><h3>{p.name} <span aria-hidden>↗</span></h3><p>{p.line}</p><small>{p.role}</small></div>
+      </Link>)}</div>
     </section>
-    <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-      <p className="text-sm font-semibold text-teal-800">02 / 직접 출시한 제품</p>
-      <div className="mt-5 flex items-center gap-4"><Image src="/schedule-block/app-icon.png" width={60} height={60} alt="" className="rounded-lg" /><h2 className="text-3xl font-bold">Schedule Block</h2></div>
-      <h3 className="mt-6 text-2xl font-semibold">끝내지 못한 일을 매번 다시 입력해야 할까?</h3>
-      <p className="mt-3 max-w-2xl leading-7">미완료 항목을 다음 일정으로 자동 이월하도록 설계했습니다. 계획을 지키지 못한 날에도 사용자가 목록을 처음부터 정리하지 않고 다시 시작할 수 있도록 한 선택입니다.</p>
-      <p className="my-5 max-w-2xl border-l-2 border-teal-600 pl-4 leading-7">개인 제품으로 기획·디자인·QA·운영을 맡고, 개발은 AI와 협업했습니다. iOS 출시 이후에는 하루 루틴을 확인하는 흐름을 다듬고 있습니다.</p>
-      <Link className="font-semibold underline underline-offset-4" href="/projects/schedule-block">출시 기록과 제품 화면 보기 →</Link>
+
+    <section className={s.section}>
+      <p className={s.label}>02 / PRINCIPLES</p><h2>화면을 그리기 전에 묻는 것</h2>
+      <div className={s.rules}>{principles.map(([n,title,body]) => <article key={n}><small>원칙 / {n}</small><h3>{title}</h3><p>{body}</p></article>)}</div>
+    </section>
+
+    <section className={s.outcomes}><div className={s.section}>
+      <p className={s.label}>03 / OUTCOMES</p><h2>출시 이후의 기록</h2>
+      <div className={s.metrics}>
+        <article><small>WSOP+ · 팀 운영 결과</small><strong>58%</strong><p>2023 Paradise 전체 등록 12,926건 중 앱 등록 7,505건. 사전 목표 50%를 넘겼습니다. 참가자 수가 아닌 등록 건수 기준입니다.</p></article>
+        <article><small>PokerStake · 운영팀 관찰</small><strong>조회 증가</strong><p>2024년 탐색 개편 후, 이전에 조회가 적었던 셀러의 페이지뷰도 증가했습니다. 공개된 증가율은 없습니다.</p></article>
+        <article><small>Schedule Block · 독립 제품</small><strong>iOS 출시</strong><p>기획부터 디자인, QA와 운영까지 맡았습니다. AI와 협업해 만든 제품이 App Store에서 실제 사용자와 만나고 있습니다.</p></article>
+      </div>
+    </div></section>
+
+    <section className={s.section}>
+      <p className={s.label}>04 / EXPERIENCE</p><h2>제품을 만들어 온 환경</h2>
+      <dl className={s.history}>{[
+        ["NSUSLAB", "글로벌 서비스", "GGPoker 웹사이트, WSOP+ 참가자 앱과 관리자 시스템, PokerStake 운영 UX"],
+        ["더우리샵", "관리자 시스템", "검색광고 입찰과 데이터 관리를 위한 운영 화면의 구조 설계"],
+        ["플레이니트 · 제이넷", "웹 플랫폼", "브랜드 프로모션부터 공공기관·도서관 서비스까지 웹과 모바일 UI 설계"],
+      ].map(([name, type, text]) => <div key={name}><dt>{name}</dt><dd><small>{type}</small><p>{text}</p></dd></div>)}</dl>
+      <Link className={s.contact} href="/contact">협업 문의 ↗</Link>
     </section>
   </main>;
 }
