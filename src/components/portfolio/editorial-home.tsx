@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import s from "./editorial.module.css";
 import { EditorialNav } from "./editorial-nav";
-import { careerYears } from "@/data/profile";
+import { careerKorean, careerEnglish } from "@/data/profile";
 
 const cases = [
   { slug: "schedule-block", kind: "Independent · iOS", name: "Schedule Block", owner: "개인 제품", title: "계획을 다시 이어갈 수 있는 스케줄러", text: "일정과 할 일을 한곳에 모으고, 미완료 항목은 다음 일정으로 이월하도록 설계했습니다. 기획·디자인부터 AI 협업 개발, iOS 출시와 운영까지 직접 이어가는 제품입니다.", tags: ["iOS", "Routine UX", "AI Collaboration"] },
@@ -41,7 +41,7 @@ export function EditorialHome({ en = false }: { en?: boolean }) {
         <div className={s.strip}><p>{en ? "Areas of practice" : <>제품을 만들고 운영하며<br />집중해 온 영역</>}</p><div>{disciplines.map(x=><strong key={x}>{x}</strong>)}</div></div>
         <section className={s.about} id="about">
           <small>(01)　PROFILE</small><div><p className={s.statement}><b>{en ? "I design for both the user and the operator." : "사용자 화면과 관리자 시스템을 함께 설계합니다."}</b> {en ? "After connecting tournament entry with on-site operations, I now also build and run an independent app for everyday routines." : "글로벌 대회의 접수와 현장 운영을 연결한 경험을 바탕으로, 지금은 개인의 루틴을 돕는 앱을 직접 출시하고 다듬고 있습니다."}</p>
-            <dl className={s.stats}>{(en ? [[careerYears,"Years in UI/UX design","Web, mobile and admin systems"],["Web + App","Global event operations","Player app and staff tools"],["iOS","Independent app","Planning, release and operations"]] : [[careerYears,"UI/UX 디자인 실무 경력","웹 · 모바일 · 관리자 시스템"],["Web + App","글로벌 대회 운영 UX","참가자 앱 · 운영자 웹"],["iOS","독립 제품 Schedule Block","기획 · 출시 · 운영"]]).map(([n,t,d])=><div key={n}><dt>{n}</dt><dd>{t}<br />{d}</dd></div>)}</dl>
+            <dl className={s.stats}>{(en ? [[careerEnglish,"In UI/UX design","Web, mobile and admin systems"],["Web + App","Global event operations","Player app and staff tools"],["iOS","Independent app","Planning, release and operations"]] : [[careerKorean,"UI/UX 디자인 실무 경력","웹 · 모바일 · 관리자 시스템"],["Web + App","글로벌 대회 운영 UX","참가자 앱 · 운영자 웹"],["iOS","독립 제품 Schedule Block","기획 · 출시 · 운영"]]).map(([n,t,d])=><div key={n}><dt>{n}</dt><dd>{t}<br />{d}</dd></div>)}</dl>
           </div>
         </section>
         <section className={s.work} id="projects">

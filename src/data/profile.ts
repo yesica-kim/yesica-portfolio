@@ -1,2 +1,2 @@
-export const careerYears = "12+";
-export const careerKorean = "12년 이상";
+export const careerKorean = "13년차";
+export const careerEnglish = "13th year";
