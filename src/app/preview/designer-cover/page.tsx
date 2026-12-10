@@ -24,7 +24,7 @@ export default function CoverStudy() {
     </header>
     <main>
       <section className={s.hero} aria-label="소개">
-        <Image className={s.photo} fill priority src="/cover-study/event-floor.webp" sizes="100vw" alt="" />
+        <Image className={s.photo} fill priority src="/cover-study/poker-app-editorial.webp" sizes="100vw" alt="" />
         <div className={s.lead}>
           <span className={s.badge}>Product Designer · 김윤예하</span>
           <h1 lang="en">From the player’s screen<br /> to the operator’s desk<br /> to <i>everyday routines.</i></h1>
@@ -61,7 +61,7 @@ export default function CoverStudy() {
             <div><dt>브랜드 프로모션 · 공공 웹 플랫폼</dt><dd><b>플레이니트 · 제이넷</b>브랜드 프로모션 사이트와 공공기관·도서관 서비스의 웹·모바일 화면을 설계했습니다.</dd></div>
           </dl>
         </section>
-        <footer className={s.credit}>커버 사진: WSOP 공식 홈페이지 · 공동 프로젝트 자료: <a href="https://jeonsooman.kr/project-01.html">전수만 WSOP+ 사례</a></footer>
+        <footer className={s.credit}>커버: AI로 제작한 대회 앱 콘셉트 이미지 · 공동 프로젝트 자료: <a href="https://jeonsooman.kr/project-01.html">전수만 WSOP+ 사례</a></footer>
       </div>
     </main>
   </div>;

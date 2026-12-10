@@ -4,7 +4,7 @@
 .brand { gap:10px; font-size:17px; font-weight:750; }.brand b { background:#173c34; color:#baf1c8; border-radius:7px; width:26px; height:26px; text-align:center; font:italic bold 22px/26px Georgia,serif; }
 .bar nav { gap:4px; }.bar nav a { padding:8px 14px; border-radius:99px; font-size:13px; }.bar nav a:first-child,.bar nav a:hover { background:#e9ede8; }.bar nav .primary { background:var(--ink); color:white; margin-left:10px; padding:11px 20px; }.bar nav .primary:hover { background:#254b3f; }
 .hero { isolation:isolate; position:relative; display:flex; justify-content:space-between; align-items:flex-end; gap:32px; margin:8px var(--frame) 0; border-radius:24px; overflow:hidden; min-height:clamp(600px,82vh,840px); padding:clamp(28px,3.4vw,56px); color:white; background:#18251e; }
-.photo { object-fit:cover; object-position:65% center; z-index:-2; }.hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(98deg,#071611dc,#10211c88 54%,#10211c38); }
+.photo { object-fit:cover; object-position:65% center; z-index:-2; }.hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(98deg,#07161170,transparent 68%); }
 .badge { display:inline-flex; align-items:center; padding:0 15px; height:34px; font-size:13px; font-weight:600; border:1px solid #ffffff45; border-radius:99px; background:#ffffff15; backdrop-filter:blur(12px); }
 .lead h1 { max-width:920px; font-size:64px; font-weight:600; line-height:1.04; margin:26px 0 0; }.page i { font-family:Georgia,serif; font-weight:400; }
 .lead p { margin-top:28px; font-size:18px; line-height:1.6; color:#ffffffdc; }.actions { margin-top:34px; gap:10px; flex-wrap:wrap; }.actions a,.heading>a { justify-content:center; gap:12px; border-radius:99px; height:50px; padding:0 22px; font-size:15px; font-weight:650; border:1px solid #ffffff60; background:#ffffff1a; }.actions a:first-child,.heading>a { color:var(--ink); background:#f5f5ef; padding-right:10px; }
@@ -29,3 +29,8 @@
 @media(max-width:355px){.lead h1 { font-size:32px; }.actions a { padding:0 16px; }}
 @media(min-width:761px) and (max-width:900px){.lead h1 { font-size:38px; }.statement { font-size:24px; }}
 @media(min-width:356px) and (max-width:440px){.hero { min-height:734px; }}
+@media(max-width:760px){
+  .hero { background:#10201a; padding-top:155px; }
+  .hero .photo { height:54% !important; object-position:76% top; }
+  .hero::before { background:linear-gradient(180deg,transparent 8%,#10201a88 30%,#10201a 54%); }
+}
