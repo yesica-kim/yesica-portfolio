@@ -10,7 +10,9 @@ export const metadata: Metadata = {
 
 const cases = [
   { slug: "schedule-block", kind: "Independent · iOS", name: "Schedule Block", owner: "개인 제품", title: "계획을 다시 이어갈 수 있는 스케줄러", text: "일정과 할 일을 한곳에 모으고, 미완료 항목은 다음 일정으로 이월하도록 설계했습니다. 기획·디자인부터 AI 협업 개발, iOS 출시와 운영까지 직접 이어가는 제품입니다.", tags: ["iOS", "Routine UX", "AI Collaboration"] },
-  { slug: "wsop-plus", kind: "Tournament · Operations", name: "WSOP+", owner: "NSUSLAB · 공동 프로젝트", title: "참가자 앱에서 현장 운영까지 연결한 대회 UX", text: "참가자가 대회를 신청하고 결제한 뒤 자신의 좌석을 찾는 과정과, 운영자가 접수 상태를 확인하는 관리자 웹의 흐름을 설계했습니다.", tags: ["Mobile App", "Admin UX", "Service Operations"] },
+  { slug: "wsop-plus", kind: "Tournament · Operations", name: "WSOP+", owner: "NSUSLAB · 공동 프로젝트", title: "참가자 앱에서 현장 운영까지 연결한 대회 UX", text: "참가자가 대회를 신청하고 결제한 뒤 자신의 좌석을 찾는 과정과, 운영자가 접수 상태를 확인하는 관리자 웹의 흐름을 설계했습니다.", tags: ["Mobile App", "Admin UX", "Service Operations"], image: "/shared-cases/wsop-event.jpg", alt: "WSOP+ 참가자 앱과 대회 운영 화면" },
+  { slug: "pokerstake", kind: "Marketplace · Web", name: "PokerStake", owner: "NSUSLAB · 공동 프로젝트", title: "후원할 선수와 판매 조건을 한 화면에서 비교하기", text: "후원자가 선수를 고른 뒤 대회와 지분 조건을 살펴보는 흐름을 다뤘습니다. 선수 프로필과 판매 카드를 연결해 누구의 어떤 대회에 참여하는지 놓치지 않도록 했습니다.", tags: ["Web UX", "Player / Backer", "Marketplace"], image: "/shared-cases/psk-cover.webp", alt: "PokerStake의 빠른 탐색 필터와 선수별 판매 카드" },
+  { slug: "walla", kind: "Product Study · Web", name: "Walla", owner: "UX 리서치 · 개선 제안", title: "설문을 만드는 사람이 다음 단계를 알 수 있도록", text: "질문을 편집하다 설정을 다시 확인해야 하는 지점을 살폈습니다. 설정부터 편집, 배포 전 확인까지 이어지는 설문 빌더의 정보 구조와 안내 문구를 제안했습니다.", tags: ["UX Research", "Survey Builder", "UX Writing"] },
 ];
 const disciplines = ["Product Design", "Admin UX", "Service Operations", "AI Collaboration"];
 
@@ -44,13 +46,20 @@ export default function CoverStudy() {
         </section>
         <section className={s.work} id="projects">
           <div className={s.heading}><div><small>(02)　PROJECTS</small><h2>Product <i>stories.</i></h2></div><Link href="/projects">전체 프로젝트 <b>↗</b></Link></div>
-          <div className={s.cards}>{cases.map((c,i)=><Link key={c.slug} className={s.card} href={`/projects/${c.slug}`}>
-            <div className={s.thumb}>{i === 0 ? <div className={s.phones}>
+          <div className={s.cards}>{cases.map(c=><Link key={c.slug} className={s.card} href={`/projects/${c.slug}`}>
+            <div className={s.thumb}>{c.slug === "schedule-block" ? <div className={s.phones}>
               <Image src="/cover-study/routine.webp" width={480} height={1039} alt="Schedule Block 일정과 루틴 홈" /><Image src="/cover-study/report.webp" width={480} height={1039} alt="루틴 리포트 캘린더" />
-            </div> : <Image fill sizes="(max-width:760px) 92vw, 550px" src="/shared-cases/wsop-event.jpg" alt="WSOP+ 참가자 앱과 대회 운영 화면" />}
+            </div> : c.image ? <Image fill sizes="(max-width:760px) 92vw, 550px" src={c.image} alt={c.alt} /> : <div className={s.surveyArt} aria-hidden><b>Walla</b><p>설정　→　질문 편집　→　배포</p></div>}
             <span>{c.kind}</span></div>
             <div className={s.meta}><small>{c.name}<span>{c.owner}</span></small><h3>{c.title}<b aria-hidden>↗</b></h3><p>{c.text}</p><div className={s.tags}>{c.tags.map(t=><span key={t}>{t}</span>)}</div></div>
           </Link>)}</div>
+        </section>
+        <section className={s.earlier} aria-labelledby="earlier-title">
+          <small>(03)　EARLIER WORK</small><h2 id="earlier-title">이전 작업</h2>
+          <dl>
+            <div><dt>검색광고 입찰 · 관리자 시스템</dt><dd><b>더우리샵</b>운영자가 광고 입찰과 데이터를 관리하는 백오피스의 화면 구조를 설계했습니다.</dd></div>
+            <div><dt>브랜드 프로모션 · 공공 웹 플랫폼</dt><dd><b>플레이니트 · 제이넷</b>브랜드 프로모션 사이트와 공공기관·도서관 서비스의 웹·모바일 화면을 설계했습니다.</dd></div>
+          </dl>
         </section>
         <footer className={s.credit}>커버 사진: WSOP 공식 홈페이지 · 공동 프로젝트 자료: <a href="https://jeonsooman.kr/project-01.html">전수만 WSOP+ 사례</a></footer>
       </div>
