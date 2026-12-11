@@ -1,0 +1,4 @@
+지도 경계는 여행 기록용 참고 자료입니다.
+세계: Natural Earth, 1:50m Admin 0 Countries, Public Domain. https://www.naturalearthdata.com/about/terms-of-use/
+국내: geoBoundaries gbOpen KOR ADM1 (2021), 원출처 Natural Earth, Public Domain. https://www.geoboundaries.org/api/current/gbOpen/KOR/ADM1/
+앱 표시를 위해 이름과 좌표 정밀도를 정리했습니다. 행정 경계와 국가·지역 표시는 공식 경계 판단을 위한 자료가 아닙니다.

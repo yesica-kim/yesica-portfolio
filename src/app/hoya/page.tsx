@@ -3,8 +3,8 @@ import Image from "next/image";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "HOYA 다운로드 · Yesica Studio",
-  description: "HOYA 내부 테스트 참여, Android 앱 설치 및 업데이트.",
+  title: "HOYA 웹 및 다운로드 · Yesica Studio",
+  description: "브라우저에서 HOYA를 열거나 모바일 앱을 설치하고 업데이트하세요.",
   icons: { icon: "/hoya-assets/icon.png" },
 };
 
@@ -17,6 +17,11 @@ export default function HoyaDownload() {
           <h1>HOYA</h1>
           <p>둘만의 메시지와 추억을 담는 커플 앱</p>
         </header>
+        <section className={styles.download}>
+          <h2>웹에서 사용하기</h2>
+          <p>Mac과 PC에서도 같은 계정으로 둘의 메시지와 추억을 확인하세요.</p>
+          <a className={styles.primary} href="/hoya/app">HOYA 웹 열기 <span aria-hidden="true">→</span></a>
+        </section>
         <section className={styles.download}>
           <h2>Android 다운로드</h2>
           <p>처음이라면 초대받은 Google 계정으로 테스트에 참여해 주세요.</p>

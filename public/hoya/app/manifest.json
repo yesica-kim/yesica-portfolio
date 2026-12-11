@@ -1,0 +1,37 @@
+{
+    "name": "HOYA",
+    "short_name": "HOYA",
+    "start_url": "./index.html",
+    "scope": "./",
+    "lang": "ko",
+    "display": "standalone",
+    "background_color": "#49bfaf",
+    "theme_color": "#49bfaf",
+    "description": "둘만의 메시지와 추억을 담는 커플 앱 HOYA",
+    "orientation": "any",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
