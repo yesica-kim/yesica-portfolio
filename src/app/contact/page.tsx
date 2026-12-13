@@ -4,7 +4,6 @@ import { SectionHeading } from "@/components/section-heading";
 
 const links = [
   ["Email", "contact@yesicastudio.com"],
-  ["Brunch", "brunch.co.kr/@yesica"],
   ["GitHub", "github.com/yesica-kim"],
   ["LinkedIn", "linkedin.com/in/yesica-kim"],
 ];
@@ -109,7 +108,7 @@ export default function ContactPage() {
         </FadeIn>
       </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {links.map(([label, value], index) => (
           <FadeIn
             key={label}

@@ -3,23 +3,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { projects } from "@/data/projects";
+
 const worksItems = [
   { href: "/projects", label: "Portfolio" },
-  { href: "/projects/schedule-block", label: "Schedule Block" },
-  { href: "/projects/walla", label: "Walla" },
-  { href: "/projects/wsop-plus", label: "WSOP+" },
+  ...projects.map(({ slug, title }) => ({ href: "/projects/" + slug, label: title })),
 ];
 
 const navItems = {
   ko: [
     { href: "/#about", label: "About" },
     { href: "/#experience", label: "Experience" },
-    { href: "/#writing", label: "brunch" },
   ],
   en: [
     { href: "/en#about", label: "About" },
     { href: "/en#experience", label: "Experience" },
-    { href: "/en#writing", label: "brunch" },
   ],
 };
 
@@ -29,7 +27,7 @@ export function SiteHeader() {
   const isEnglish = locale === "en";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[rgba(17,24,39,0.06)] bg-white/80 backdrop-blur-2xl">
+    <header className="sticky top-0 z-40 border-b border-[rgba(17,24,39,0.06)] bg-white">
       <div className="mx-auto grid h-[72px] w-full max-w-[1200px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8">
         <Link href={isEnglish ? "/en" : "/"} className="group flex items-center gap-2.5">
           <span className="whitespace-nowrap text-sm font-semibold tracking-[-0.03em] text-[#111111] sm:text-base">
@@ -45,7 +43,7 @@ export function SiteHeader() {
               Works
             </Link>
             <div className="pointer-events-none absolute left-1/2 top-[58px] w-[220px] -translate-x-1/2 translate-y-2 opacity-0 transition duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
-              <div className="rounded-2xl border border-[#E2E8F0] bg-white/95 p-2 shadow-[0_24px_70px_rgba(15,23,42,0.12)] backdrop-blur-2xl">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-[0_24px_70px_rgba(15,23,42,0.12)]">
                 {worksItems.map((item) => (
                   <Link
                     key={item.href}

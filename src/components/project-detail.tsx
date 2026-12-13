@@ -1,45 +1,115 @@
-import Image from "next/image";
 import Link from "next/link";
-import { stories } from "@/data/case-stories";
-import { projects, type Project } from "@/data/projects";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { stories, type Exhibit } from "@/data/case-stories";
+import { projects, scheduleStoreUrl, type Project } from "@/data/projects";
 import { EditorialNav } from "./portfolio/editorial-nav";
+import { EditorialFooter } from "./portfolio/editorial-footer";
+import { ExhibitImage } from "./portfolio/exhibit-image";
+import { ProjectVisual, ResultMark } from "./project-card";
 import s from "./portfolio/editorial.module.css";
 import c from "./portfolio/case.module.css";
 
+function ProcessFigure({ exhibit }: { exhibit: Exhibit }) {
+  const phones = exhibit.images.every((image) => image.height > image.width);
+  return (
+    <figure className={c.exhibit}>
+      <div className={phones ? c.phones : c.boards}>
+        {exhibit.images.map((image) => <ExhibitImage key={image.src} image={image} />)}
+      </div>
+      <figcaption>{exhibit.caption}</figcaption>
+    </figure>
+  );
+}
+
 export function ProjectDetail({ project }: { project: Project }) {
   const story = stories[project.slug];
-  const next = projects[(projects.indexOf(project) + 1) % projects.length];
-  const schedule = project.slug === "schedule-block";
-  return <div className={s.page}>
-    <EditorialNav />
-    <main className={c.article}>
-      <header className={c.cover}>
-        <div><Link href="/#projects">← Selected work</Link>
-          <p className={c.kicker}>CASE STUDY / {story.name}</p><h1>{story.headline}</h1>
-          <p>{project.overview}</p>
-        </div>
-        <figure className={c.art}>
-          {story.cover ? <Image src={story.cover} width={1120} height={600} sizes="(max-width:850px) 95vw, 54vw" alt={project.description} priority /> :
-            schedule ? <Image src="/cover-study/routine.webp" width={480} height={1039} alt="Schedule Block 오늘의 루틴" className={c.phone} priority /> :
-            <div className={c.typeArt}><small>SURVEY DESIGN</small><i>Walla</i><span>설문 제작 경험 개선</span></div>}
-        </figure>
-      </header>
-      <div className={s.wrap}>
-        <dl className={c.facts}>{[["담당 범위",project.role],["플랫폼",project.platform],["프로젝트 성격",schedule ? "직접 출시한 독립 제품" : story.steps ? "UX 개선 제안" : "NSUSLAB 공동 프로젝트"]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <section className={c.chapter}><small>01 / CONTEXT</small><div><h2>어디에서 흐름이 끊겼을까?</h2><p>{story.issue}</p></div></section>
-        <section className={c.chapter}><small>02 / DESIGN DECISION</small><div><h2>{story.decision}</h2><p>{story.reasoning}</p></div></section>
-        <figure className={c.exhibit}>
-          {story.screen ? <a href={story.screen[0]}><Image src={story.screen[0]} width={story.screen[1]} height={story.screen[2]} alt={story.caption} sizes="(max-width:1200px) 96vw, 1160px" /></a> :
-            story.steps ? <ol className={c.flow}>{story.steps.map((x,i)=><li key={x}><small>STEP 0{i+1}</small><strong>{x}</strong></li>)}</ol> :
-            <div className={c.screens}>{[["routine","오늘의 일정"],["report","루틴 리포트"]].map(([img,alt])=><Image key={img} src={`/cover-study/${img}.webp`} width={480} height={1039} alt={alt} />)}</div>}
-          <figcaption>{story.caption}</figcaption>
-        </figure>
-        <section className={c.result}><small>03 / OUTCOME</small><h2>{story.evidence}</h2><p>{story.result}</p>
-          {story.source && <a href={story.source}>공동 작업 자료 · 전수만 포트폴리오 ↗</a>}
-          {schedule && <div><Link href="/projects/schedule-block/brief">사업 소개 · 창업자 · 로드맵 →</Link><Link href="/schedule-block">제품 공식 페이지 →</Link></div>}
-        </section>
-        <nav className={c.end} aria-label="프로젝트 탐색"><Link href="/#projects">← 프로젝트 목록</Link><Link href={`/projects/${next.slug}`}>다음 사례 · {stories[next.slug].name} →</Link></nav>
-      </div>
-    </main>
-  </div>;
+  const index = projects.findIndex((item) => item.slug === project.slug);
+  const last = index === projects.length - 1;
+  const next = last ? projects[0] : projects[index + 1];
+  const facts = [
+    ["기간", project.period],
+    ["소속", project.company],
+    ["플랫폼", project.platform],
+    ["역할", project.role],
+  ];
+
+  return (
+    <div className={s.page} id="top">
+      <EditorialNav />
+      <main>
+        <header className={s.wrap}>
+          <Link className={c.back} href="/#projects"><ArrowLeft size={17} /> 전체 프로젝트</Link>
+          <div className={c.cover}>
+            <div>
+              <div className={s.eyeline}><span>0{index + 1} / 0{projects.length}</span> {project.roleEn}</div>
+              <h1>{project.title}</h1>
+              <h2>{project.subtitle}</h2>
+              <p>{project.description}</p>
+            </div>
+            <ProjectVisual project={project} cover />
+          </div>
+        </header>
+        <article className={c.article}>
+          <div className={s.wrap}>
+            <div className={c.overview}>
+              <section>
+                <h2>문제</h2>
+                {story.problem.map((text) => <p key={text}>{text}</p>)}
+              </section>
+              <section className={c.results}>
+                <h2>{project.slug === "walla" ? "팀 제안" : project.slug === "schedule-block" ? "출시와 운영" : "팀 결과"}</h2>
+                <ResultMark project={project} />
+                <ul>{story.outcomes.map((text) => <li key={text}>{text}</li>)}</ul>
+                {project.slug === "schedule-block" && (
+                  <a href={scheduleStoreUrl} target="_blank" rel="noopener">
+                    App Store에서 보기 <ArrowUpRight size={17} />
+                  </a>
+                )}
+              </section>
+            </div>
+            <dl className={c.facts}>
+              {facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
+            </dl>
+            <section className={c.approach}>
+              <h2 className={c.reading}>설계 과정</h2>
+              {story.approaches.map(({ heading, body, exhibit }, step) =>
+                <section key={heading}>
+                  <div className={c.reading}>
+                    <h3><span>0{step + 1}</span>{heading}</h3>
+                    <p>{body}</p>
+                  </div>
+                  {exhibit && <ProcessFigure exhibit={exhibit} />}
+                </section>
+              )}
+            </section>
+            <div className={c.reflection}>
+              <section className={c.reading}>
+                <h2>내가 맡은 범위</h2>
+                {story.personal.map((text) => <p key={text}>{text}</p>)}
+                {story.example && <><h3>직접 설계한 미스터리 박스 이벤트</h3><p>{story.example}</p></>}
+              </section>
+              <section className={c.reading}>
+                <h2>배운 점</h2>
+                <p>{story.lesson}</p>
+                {story.credit && <a href={story.credit} target="_blank" rel="noopener">
+                  공동 작업 자료 · 전수만 포트폴리오 <ArrowUpRight size={17} /></a>}
+                {project.slug === "schedule-block" && (
+                  <div className={c.links}>
+                    <Link href="/schedule-block">제품 공식 페이지 <ArrowRight size={17} /></Link>
+                    <Link href="/projects/schedule-block/brief">사업 소개와 로드맵 <ArrowRight size={17} /></Link>
+                  </div>
+                )}
+              </section>
+            </div>
+          </div>
+        </article>
+        <nav className={s.wrap} aria-label="프로젝트 탐색">
+          <Link className={c.next} href={"/projects/" + next.slug}>
+            <span>{last ? "첫 프로젝트 다시 보기" : "다음 프로젝트"}</span><strong>{next.title}</strong><ArrowRight size={40} />
+          </Link>
+        </nav>
+      </main>
+      <EditorialFooter />
+    </div>
+  );
 }
