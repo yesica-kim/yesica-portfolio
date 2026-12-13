@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, LayoutDashboard, Smartphone } from "lucide-react";
 import { careerEnglish, careerKorean } from "@/data/profile";
 import { projects, scheduleVersion } from "@/data/projects";
 import { ProjectCard } from "../project-card";
@@ -14,9 +14,6 @@ export function EditorialHome({ en = false }: { en?: boolean }) {
       <EditorialNav en={en} />
       <main>
         <section className={s.hero} aria-labelledby="intro">
-          <div className={s.photo}>
-            <Image fill preload src="/cover-study/poker-app-editorial.webp" sizes="(max-width: 740px) 740px, 100vw" alt="" />
-          </div>
           <div className={s.wrap}>
             <div className={s.lead}>
               <p className={s.identity}><b>{en ? "Yesica Kim" : "김윤예하"}</b>Product Designer</p>
@@ -24,6 +21,19 @@ export function EditorialHome({ en = false }: { en?: boolean }) {
                 {en ? <>From the player’s screen<br />to the operator’s desk</>
                   : <>참가자의 화면에서<br />운영자의 책상까지</>}<span>.</span>
               </h1>
+              <Link href="/projects/wsop-plus" className={s.systems}
+                aria-label={en ? "WSOP+ player app and staff console case study" : "WSOP+ 참가자 앱과 운영자 어드민 사례 보기"}>
+                <figure>
+                  <Image src="/shared-cases/wsop-player.webp" alt={en ? "WSOP+ event list" : "WSOP+ 대회 목록과 참가 상태"}
+                    width={480} height={1040} preload unoptimized />
+                  <figcaption><Smartphone size={15} />{en ? "Player app" : "참가자 앱"}</figcaption>
+                </figure>
+                <figure>
+                  <Image src="/shared-cases/wsop-staff.webp" alt={en ? "Floor Staff tools" : "현장 운영자의 티켓 확인과 테이블 관리 메뉴"}
+                    width={1226} height={1028} preload unoptimized />
+                  <figcaption><LayoutDashboard size={15} />{en ? "Staff console" : "운영자 어드민"}</figcaption>
+                </figure>
+              </Link>
               <dl className={s.stats}>
                 <div><dt>{en ? "UI/UX design" : "UI/UX 디자인 경력"}</dt><dd>{en ? careerEnglish : careerKorean}</dd></div>
                 <div><dt>WSOP+ <span>{en ? "Entry · Team" : "현장 등록 · 팀 성과"}</span></dt><dd>{en ? "≤5 min" : "5분 이내"}</dd></div>
@@ -67,7 +77,7 @@ export function EditorialHome({ en = false }: { en?: boolean }) {
           </div>
         </div>
       </main>
-      <EditorialFooter en={en} home />
+      <EditorialFooter en={en} />
     </div>
   );
 }

@@ -1,17 +1,22 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import s from "./editorial.module.css";
 
-export function EditorialFooter({ en, home }: { en?: boolean; home?: boolean }) {
+const email = "contact@yesicastudio.com";
+
+export function EditorialFooter({ en = false }: { en?: boolean }) {
   return (
     <footer className={s.footer} id="contact">
       <div className={s.wrap}>
         <h2 className={s.eyeline}>Contact</h2>
-        <a href="mailto:contact@yesicastudio.com">contact@yesicastudio.com<ArrowUpRight aria-hidden /></a>
-        <div id="writing">
+        <div className={s.reach}>
+          <a href={"mailto:" + email} className={s.email}>{email}</a>
+          <a href={"mailto:" + email} className={s.send}>
+            {en ? "Get in touch" : "이메일 보내기"} <ArrowUpRight size={19} />
+          </a>
+        </div>
+        <div className={s.byline}>
           <span>© Yesica Kim</span>
-          {home && <span>{en ? "Cover: AI-generated app concept" : "커버: AI로 제작한 대회 앱 콘셉트 이미지"}</span>}
-          <Link href="/writing">brunch <ArrowUpRight size={15} /></Link>
+          <a href="#top">{en ? "Back to top" : "맨 위로"} <ArrowUp size={16} /></a>
         </div>
       </div>
     </footer>

@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { stories, type Exhibit } from "@/data/case-stories";
 import { projects, scheduleStoreUrl, type Project } from "@/data/projects";
 import { EditorialNav } from "./portfolio/editorial-nav";
 import { EditorialFooter } from "./portfolio/editorial-footer";
+import { ExhibitImage } from "./portfolio/exhibit-image";
 import { ProjectVisual, ResultMark } from "./project-card";
 import s from "./portfolio/editorial.module.css";
 import c from "./portfolio/case.module.css";
@@ -14,13 +14,7 @@ function ProcessFigure({ exhibit }: { exhibit: Exhibit }) {
   return (
     <figure className={c.exhibit}>
       <div className={phones ? c.phones : c.boards}>
-        {exhibit.images.map((image) => (
-          <a key={image.src} href={image.src} target="_blank" rel="noopener"
-            aria-label={image.alt + " 원본 보기 (새 탭)"}>
-            <Image {...image} alt={image.alt} sizes={phones ? "(max-width: 740px) 40vw, 304px" : "(max-width: 1180px) 94vw, 1080px"} />
-            <Maximize2 size={30} aria-hidden />
-          </a>
-        ))}
+        {exhibit.images.map((image) => <ExhibitImage key={image.src} image={image} />)}
       </div>
       <figcaption>{exhibit.caption}</figcaption>
     </figure>
@@ -30,7 +24,8 @@ function ProcessFigure({ exhibit }: { exhibit: Exhibit }) {
 export function ProjectDetail({ project }: { project: Project }) {
   const story = stories[project.slug];
   const index = projects.findIndex((item) => item.slug === project.slug);
-  const next = projects[(index + 1) % projects.length];
+  const last = index === projects.length - 1;
+  const next = last ? projects[0] : projects[index + 1];
   const facts = [
     ["기간", project.period],
     ["소속", project.company],
@@ -39,7 +34,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   ];
 
   return (
-    <div className={s.page}>
+    <div className={s.page} id="top">
       <EditorialNav />
       <main>
         <header className={s.wrap}>
@@ -110,7 +105,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         </article>
         <nav className={s.wrap} aria-label="프로젝트 탐색">
           <Link className={c.next} href={"/projects/" + next.slug}>
-            <span>다음 프로젝트</span><strong>{next.title}</strong><ArrowRight size={40} />
+            <span>{last ? "첫 프로젝트 다시 보기" : "다음 프로젝트"}</span><strong>{next.title}</strong><ArrowRight size={40} />
           </Link>
         </nav>
       </main>

@@ -153,7 +153,7 @@ const page = {
   },
   maker: {
     title: "Built by a product designer who needed this system first.",
-    body: `Schedule Block은 ${careerKorean} UI/UX 디자이너 예시카의 일정 관리 경험에서 출발했습니다. 계획이 무너진 뒤에도 일상으로 돌아올 수 있도록, 미완료 일정을 다음 흐름에 연결합니다.`,
+    body: `Schedule Block은 UI/UX 디자인을 ${careerKorean} 해 온 예시카의 일정 관리 경험에서 출발했습니다. 계획이 무너진 뒤에도 일상으로 돌아올 수 있도록, 미완료 일정을 다음 흐름에 연결합니다.`,
     metrics: [
       {
         value: careerEnglish,

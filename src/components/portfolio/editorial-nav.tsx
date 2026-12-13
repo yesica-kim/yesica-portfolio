@@ -63,7 +63,6 @@ export function EditorialNav({ en = false }: { en?: boolean }) {
           </div>
           <Link href={home + "#about"}>About</Link>
           <Link href={home + "#experience"}>Experience</Link>
-          <Link href="/writing">brunch</Link>
         </nav>
         <Link className={s.language} href={en ? "/" : "/en"} hrefLang={en ? "ko" : "en"}>
           <Globe2 size={16} />{en ? "KO" : "EN"}

@@ -8,7 +8,7 @@ export const metadata = { title: "프로젝트 | 김윤예하 · Yesica Kim" };
 
 export default function ProjectsIndex() {
   return (
-    <div className={s.page}>
+    <div className={s.page} id="top">
       <EditorialNav />
       <main className={s.work}>
         <div className={s.wrap}>
