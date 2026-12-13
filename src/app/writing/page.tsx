@@ -14,7 +14,7 @@ export default function WritingPage() {
           <article key={slug} className="border-t border-black/20 py-9">
             <h2 className="text-2xl font-semibold">{title}</h2>
             <p className="my-4 text-lg leading-8">{stories[slug].lesson}</p>
-            <Link className="inline-flex items-center gap-2 font-semibold text-[#91520a] hover:underline"
+            <Link className="inline-flex items-center gap-2 font-semibold text-[#745c30] hover:underline"
               href={"/projects/" + slug} aria-label={title + " 케이스 보기"}>
               케이스 보기 <ArrowUpRight size={17} />
             </Link>

@@ -16,6 +16,9 @@ export function EditorialFooter({ en = false }: { en?: boolean }) {
         </div>
         <div className={s.byline}>
           <span>© Yesica Kim</span>
+          <a href="https://brunch.co.kr/@danbari1226" target="_blank" rel="noopener noreferrer">
+            Writing <ArrowUpRight size={16} aria-hidden />
+          </a>
           <a href="#top">{en ? "Back to top" : "맨 위로"} <ArrowUp size={16} /></a>
         </div>
       </div>

@@ -35,6 +35,7 @@ export function ExhibitImage({ image }: { image: Exhibit["images"][number] }) {
           setScale(1);
           setOpen(true);
           dialog.current.showModal();
+          pane.current?.scrollTo(0, 0);
         }}>
         <Image {...image} alt={image.alt} unoptimized />
         <Maximize2 size={32} aria-hidden />
@@ -49,7 +50,10 @@ export function ExhibitImage({ image }: { image: Exhibit["images"][number] }) {
         </div>
         <div className={c.pan} ref={pane} tabIndex={0}>
           {open && <Image {...image} alt={image.alt} unoptimized loading="eager"
-            style={{ width: "min(" + scale * 100 + "%, " + scale * 100 * image.width / image.height + "cqh)" }} />}
+            style={scale === 1 ? undefined : {
+              width: `min(${scale * 100}%, ${scale * 100 * image.width / image.height}cqh)`,
+              height: "auto",
+            }} />}
         </div>
       </dialog>
     </>
