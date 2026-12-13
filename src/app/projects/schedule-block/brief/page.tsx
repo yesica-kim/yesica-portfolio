@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { careerKorean, careerEnglish } from "@/data/profile";
+import { scheduleStoreUrl, scheduleVersion } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Schedule Block | Yesica Portfolio",
@@ -16,9 +17,6 @@ export const metadata: Metadata = {
 };
 
 const pdfStatus = "PDF Coming Soon";
-
-// TODO: Replace with the actual App Store URL when it is ready.
-const appStoreUrl = "#app-store-coming-soon";
 
 const page = {
   hero: {
@@ -38,7 +36,7 @@ const page = {
       "App Store Released",
       "Google Calendar Sync",
       "Active Development",
-      "v1.5.1",
+      "v" + scheduleVersion,
     ],
   },
   problem: {
@@ -114,7 +112,7 @@ const page = {
     body: "Schedule Block은 이미 iOS 앱으로 출시되어 있으며, 실제 사용을 기반으로 지속적으로 개선 중입니다.",
     metrics: [
       {
-        value: "v1.5.1",
+        value: "v" + scheduleVersion,
         label: "Released Version",
         description: "현재 개발 및 개선 기준 버전",
       },
@@ -145,10 +143,10 @@ const page = {
       },
     ],
     items: [
-      "iOS 앱 출시 완료",
+      "2026년 4월 iOS 앱 출시",
       "Google Calendar 연동 완료",
-      "v1.5.1 개발 중",
-      "하루 루틴 체크 기능 추가 중",
+      "v" + scheduleVersion + "까지 업데이트",
+      "Flutter로 Android와 Mac 버전 개발 중",
       "App Store 스크린샷 및 소개 페이지 개선 예정",
       "실제 사용자의 회복형 루틴 관리 경험을 바탕으로 개선 중",
     ],
@@ -227,7 +225,7 @@ const page = {
     {
       phase: "Short-term",
       items: [
-        "v1.5.1 루틴 체크 기능 개선",
+        "루틴 체크와 리포트 개선",
         "App Store 스크린샷 업데이트",
         "온보딩 개선",
         "기본 사용성 QA",
@@ -259,7 +257,7 @@ const page = {
     },
     {
       title: "Product Screenshots",
-      status: "Preparing",
+      status: "Available",
     },
     {
       title: "Version History",
@@ -271,7 +269,7 @@ const page = {
     },
     {
       title: "Routine Check Feature",
-      status: "In Development",
+      status: "Built",
     },
     {
       title: "Brunch Development Notes",
@@ -527,8 +525,8 @@ export default function ScheduleBlockProjectPage() {
               </div>
             </div>
             <div className="mt-10 flex w-full max-w-[280px] flex-wrap gap-3 sm:max-w-none">
-              <PrimaryLink href={appStoreUrl}>View App Store</PrimaryLink>
-              <SecondaryLink href="#case-study">View Case Study</SecondaryLink>
+              <PrimaryLink href={scheduleStoreUrl}>View App Store</PrimaryLink>
+              <SecondaryLink href="/projects/schedule-block">View Case Study</SecondaryLink>
               <DisabledPill>{pdfStatus}</DisabledPill>
             </div>
           </div>
@@ -827,7 +825,7 @@ export default function ScheduleBlockProjectPage() {
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
-              href={appStoreUrl}
+              href={scheduleStoreUrl}
               className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-6 text-sm font-black text-[#111827] transition duration-300 hover:-translate-y-0.5 sm:w-auto"
             >
               View App Store

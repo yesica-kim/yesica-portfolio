@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { projects } from "@/data/projects";
+
 const worksItems = [
   { href: "/projects", label: "Portfolio" },
-  { href: "/projects/schedule-block", label: "Schedule Block" },
-  { href: "/projects/walla", label: "Walla" },
-  { href: "/projects/wsop-plus", label: "WSOP+" },
+  ...projects.map(({ slug, title }) => ({ href: "/projects/" + slug, label: title })),
 ];
 
 const navItems = {
