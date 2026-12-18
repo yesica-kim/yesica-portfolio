@@ -12,7 +12,6 @@ type CaseStory = {
   personal: string[];
   example?: string;
   lesson: string;
-  credit?: string;
 };
 
 export const stories: Record<Project["slug"], CaseStory> = {
@@ -72,7 +71,6 @@ export const stories: Record<Project["slug"], CaseStory> = {
     ],
     example: "상대를 탈락시킨 참가자가 무작위 상금을 여는 미스터리 박스 이벤트에서는, 티켓 입력부터 사용자와의 매칭, 어드민 등록과 확인까지 이어지는 전체 사용자 흐름을 직접 설계했습니다. 참가자가 현장에서 밟는 단계와 운영자가 어드민에서 확인하는 단계가 어긋나지 않도록, 양쪽 흐름을 하나의 과정으로 연결한 사례입니다.",
     lesson: "사용자 화면과 운영자 화면은 따로 설계하면 현장에서 어긋납니다. 참가자가 앱에서 끝낸 일이 운영자 화면에 어떤 상태로 보이는지까지 한 흐름으로 봐야, 줄 서는 시간도 정산 실수도 함께 줄일 수 있었습니다.",
-    credit: "https://jeonsooman.kr/project-01.html"
   },
   "schedule-block": {
     problem: [
@@ -170,7 +168,6 @@ export const stories: Record<Project["slug"], CaseStory> = {
       "이벤트와 배너 디자인을 맡아 운영 콘텐츠를 제작했습니다."
     ],
     lesson: "마켓플레이스에서 사용자가 머뭇거리는 이유는 정보가 없어서가 아니라, 결정에 필요한 근거가 흩어져 있기 때문이었습니다. 근거를 카드 한 장에 모으자 탐색 행동 자체가 달라졌습니다.",
-    credit: "https://jeonsooman.kr/project-03.html"
   },
   "woori-shop": {
     problem: [
