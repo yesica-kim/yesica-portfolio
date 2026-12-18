@@ -91,8 +91,6 @@ export function ProjectDetail({ project }: { project: Project }) {
               <section className={c.reading}>
                 <h2>배운 점</h2>
                 <p>{story.lesson}</p>
-                {story.credit && <a href={story.credit} target="_blank" rel="noopener">
-                  공동 작업 자료 · 전수만 포트폴리오 <ArrowUpRight size={17} /></a>}
                 {project.slug === "schedule-block" && (
                   <div className={c.links}>
                     <Link href="/schedule-block">제품 공식 페이지 <ArrowRight size={17} /></Link>
