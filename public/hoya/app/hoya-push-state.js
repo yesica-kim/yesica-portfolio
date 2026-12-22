@@ -17,7 +17,7 @@ const HoyaPushState = (() => {
     async close(registration, binding, through = Infinity) {
       if (!registration) return;
       for (const item of await registration.getNotifications()) {
-        if (item.data?.binding === binding && item.data.messageId <= through) item.close();
+        if (item.data?.binding === binding && (through === Infinity || item.data.messageId <= through)) item.close();
       }
     },
   };

@@ -7,17 +7,33 @@
   let onChat;
   const locationUrl = new URL(location.href);
   let pendingChat = locationUrl.searchParams.get('open') === 'chat';
-  if (pendingChat) {
+  let pendingLogin = /^#login=([a-f0-9-]{36})$/.exec(locationUrl.hash)?.[1] || '';
+  let pendingJjal = /^#(reaction:\d+|sticker:[a-f0-9-]{36})$/.exec(locationUrl.hash)?.[1] || '';
+  if (pendingLogin || pendingJjal) locationUrl.hash = '';
+  window.hoyaPushTakeJjal = () => {const result=pendingJjal; pendingJjal='';return result;};
+  if (pendingChat || pendingLogin || pendingJjal) {
     locationUrl.searchParams.delete('open');
     history.replaceState(history.state,'',locationUrl);
   }
   navigator.serviceWorker?.addEventListener('message', event => {
-    if (event.origin === location.origin && event.source?.scriptURL === worker && event.data?.type === 'hoya-open-chat') {
+    if (event.origin !== location.origin || event.source?.scriptURL !== worker) return;
+    if(event.data?.type==='hoya-open-jjal' && /^(reaction:\d+|sticker:[a-f0-9-]{36})$/.test(event.data.action)){
+      pendingChat=false;pendingLogin='';pendingJjal=event.data.action;
+    } else if (event.data?.type === 'hoya-open-login' && /^[a-f0-9-]{36}$/.test(event.data.target)) {
+      pendingChat = false;
+      pendingLogin = event.data.target;
+    } else if (event.data?.type === 'hoya-open-chat') {
       pendingChat = true;
-      onChat?.();
-    }
+      pendingLogin = '';
+    } else return;
+    onChat?.();
   });
   window.hoyaPushListen = callback => { onChat = callback; };
+  window.hoyaPushTakeLogin = () => {
+    const result = pendingLogin;
+    pendingLogin = '';
+    return result;
+  };
   window.hoyaPushTakeChat = () => {
     const result = pendingChat;
     pendingChat = false;
