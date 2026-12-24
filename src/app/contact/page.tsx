@@ -1,9 +1,10 @@
 import { ButtonLink } from "@/components/button-link";
 import { FadeIn } from "@/components/motion";
 import { SectionHeading } from "@/components/section-heading";
+import { contactEmail, contactMailto } from "@/data/profile";
 
 const links = [
-  ["Email", "contact@yesicastudio.com"],
+  ["Email", contactEmail],
   ["GitHub", "github.com/yesica-kim"],
   ["LinkedIn", "linkedin.com/in/yesica-kim"],
 ];
@@ -51,7 +52,7 @@ export default function ContactPage() {
             보통 1–2일 안에 확인해 답변드립니다. 프로젝트 배경, 일정, 필요한 역할을 함께 적어주시면 더 정확히 이야기할 수 있어요.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="mailto:contact@yesicastudio.com">
+            <ButtonLink href={contactMailto}>
               이메일 보내기
             </ButtonLink>
             <ButtonLink href="/projects" variant="secondary">
@@ -65,7 +66,7 @@ export default function ContactPage() {
           className="rounded-[2rem] border border-white/[0.08] bg-white/[0.04] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.22)] sm:p-8"
         >
           <form
-            action="mailto:contact@yesicastudio.com"
+            action={contactMailto}
             method="post"
             encType="text/plain"
             className="grid gap-5"
@@ -85,7 +86,7 @@ export default function ContactPage() {
                   name="email"
                   type="email"
                   className="h-12 rounded-2xl border border-white/[0.08] bg-black/20 px-4 text-sm font-normal text-white outline-none transition placeholder:text-[#687686] focus:border-[#5ef2c2]/40"
-                  placeholder="hello@example.com"
+                  placeholder="답장받을 이메일 주소"
                 />
               </label>
             </div>
@@ -117,7 +118,11 @@ export default function ContactPage() {
           >
             <p className="text-sm font-semibold text-[#5ef2c2]">{label}</p>
             <p className="mt-2 break-words text-sm font-medium text-[#d7e0ea]">
-              {value}
+              {label === "Email" ? (
+                <a href={contactMailto} className="text-slate-900 underline underline-offset-4">
+                  {value}
+                </a>
+              ) : value}
             </p>
           </FadeIn>
         ))}

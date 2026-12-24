@@ -1,7 +1,6 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { contactEmail, contactMailto } from "@/data/profile";
 import s from "./editorial.module.css";
-
-const email = "contact@yesicastudio.com";
 
 export function EditorialFooter({ en = false }: { en?: boolean }) {
   return (
@@ -9,8 +8,8 @@ export function EditorialFooter({ en = false }: { en?: boolean }) {
       <div className={s.wrap}>
         <h2 className={s.eyeline}>Contact</h2>
         <div className={s.reach}>
-          <a href={"mailto:" + email} className={s.email}>{email}</a>
-          <a href={"mailto:" + email} className={s.send}>
+          <a href={contactMailto} className={s.email}>{contactEmail}</a>
+          <a href={contactMailto} className={s.send}>
             {en ? "Get in touch" : "이메일 보내기"} <ArrowUpRight size={19} />
           </a>
         </div>
